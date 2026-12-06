@@ -6,4 +6,5 @@
 - [x] Aplicar la actualización de seguridad requerida de las dependencias.
 - [x] Activar temporalmente el aviso desde el 6 de diciembre de 2026 para su revisión.
 - [x] Actualizar la promo, las plazas en rojo intermitente y el cierre del 7 de enero de 2027 en ES/EN/IT.
+- [x] Reactivar la nueva versión del aviso aunque la anterior ya se haya mostrado en esta visita.
 - [ ] Fijar el inicio del 7 de diciembre de 2026 cuando la usuaria confirme que está todo correcto.

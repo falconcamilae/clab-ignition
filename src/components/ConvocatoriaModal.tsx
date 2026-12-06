@@ -5,7 +5,7 @@ import { Send, X } from "lucide-react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { CONVOCATORIA_PLAZAS_RESTANTES, isConvocatoriaActive } from "@/lib/convocatoria";
 
-const SESSION_KEY = "clab-convocatoria-2026-mostrada";
+const SESSION_KEY = "clab-convocatoria-2026-12-07-mostrada";
 
 const inputClass =
   "w-full border-b border-foreground/30 bg-transparent py-2.5 font-semibold text-foreground outline-none transition-colors focus:border-foreground";
