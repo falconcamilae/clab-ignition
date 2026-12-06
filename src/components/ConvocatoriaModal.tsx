@@ -3,9 +3,14 @@ import { useForm } from "@formspree/react";
 import { Link } from "@tanstack/react-router";
 import { Send, X } from "lucide-react";
 import { useI18n } from "@/i18n/I18nProvider";
-import { CONVOCATORIA_PLAZAS_RESTANTES, isConvocatoriaActive } from "@/lib/convocatoria";
+import { LANGS } from "@/i18n/translations";
+import {
+  CONVOCATORIA_PLAZAS_RESTANTES,
+  CONVOCATORIA_PLAZAS_TOTALES,
+  isConvocatoriaActive,
+} from "@/lib/convocatoria";
 
-const SESSION_KEY = "clab-convocatoria-2026-12-07-mostrada";
+const SESSION_KEY = "clab-convocatoria-2026-12-07-v2-mostrada";
 
 const inputClass =
   "w-full border-b border-foreground/30 bg-transparent py-2.5 font-semibold text-foreground outline-none transition-colors focus:border-foreground";
@@ -42,7 +47,7 @@ type CampaignCopy = {
 };
 
 export function ConvocatoriaModal() {
-  const { t } = useI18n();
+  const { lang, setLang, t } = useI18n();
   const copy = t<CampaignCopy>("convocatoria");
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<"offer" | "form">("offer");
@@ -130,7 +135,9 @@ export function ConvocatoriaModal() {
   if (!open || !isConvocatoriaActive()) return null;
 
   const close = () => setOpen(false);
-  const spots = copy.spots.replace("{count}", String(CONVOCATORIA_PLAZAS_RESTANTES));
+  const spots = copy.spots
+    .replace("{count}", String(CONVOCATORIA_PLAZAS_RESTANTES))
+    .replace("{total}", String(CONVOCATORIA_PLAZAS_TOTALES));
 
   return (
     <div
@@ -148,6 +155,27 @@ export function ConvocatoriaModal() {
           step === "offer" ? "max-w-xl" : "max-w-3xl"
         }`}
       >
+        <div
+          role="group"
+          aria-label={t<string>("a11y.language")}
+          className="absolute left-4 top-4 z-10 flex border border-foreground/20"
+        >
+          {LANGS.map((language) => (
+            <button
+              key={language.code}
+              type="button"
+              onClick={() => setLang(language.code)}
+              aria-pressed={lang === language.code}
+              className={`h-10 px-3 text-[10px] font-bold uppercase tracking-widest transition-colors ${
+                lang === language.code
+                  ? "bg-foreground text-background"
+                  : "bg-background text-foreground hover:bg-foreground/10"
+              }`}
+            >
+              {language.label}
+            </button>
+          ))}
+        </div>
         <button
           ref={closeRef}
           type="button"
@@ -202,7 +230,7 @@ export function ConvocatoriaModal() {
               </p>
             ) : (
               <form onSubmit={handleSubmit} className="mt-8 grid gap-5 md:grid-cols-2">
-                <input type="hidden" name="_subject" value="Convocatoria Clab – Solicitud" />
+                <input type="hidden" name="_subject" value="Convocatoria CLAB – Solicitud" />
                 <div
                   aria-hidden="true"
                   className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
