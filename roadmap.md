@@ -5,4 +5,5 @@
 - [x] Verificar fechas, apertura, cierre, validación, envío y presentación móvil.
 - [x] Aplicar la actualización de seguridad requerida de las dependencias.
 - [x] Activar temporalmente el aviso desde el 6 de diciembre de 2026 para su revisión.
-- [ ] Restaurar el inicio del 21 de diciembre de 2026 cuando la usuaria confirme que está todo correcto.
+- [x] Actualizar la promo, las plazas en rojo intermitente y el cierre del 7 de enero de 2027 en ES/EN/IT.
+- [ ] Fijar el inicio del 7 de diciembre de 2026 cuando la usuaria confirme que está todo correcto.

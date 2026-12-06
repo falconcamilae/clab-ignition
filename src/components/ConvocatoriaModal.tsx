@@ -171,7 +171,7 @@ export function ConvocatoriaModal() {
               {copy.text}
             </p>
             <p className="mt-8 text-3xl font-bold tracking-tight md:text-4xl">{copy.price}</p>
-            <p className="mt-2 text-sm font-bold uppercase tracking-widest">{spots}</p>
+            <p className="mt-2 animate-pulse text-sm font-bold uppercase tracking-widest text-destructive">{spots}</p>
             <p className="mt-6 text-sm leading-relaxed">{copy.details}</p>
             <p className="mt-6 border-t border-foreground/15 pt-6 text-xs leading-relaxed text-foreground/60">
               {copy.note}

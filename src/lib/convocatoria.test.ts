@@ -13,12 +13,12 @@ assert.equal(
   "se activa exactamente el 6 de diciembre a las 00:00 en Madrid",
 );
 assert.equal(
-  isConvocatoriaActive(new Date("2027-01-21T22:59:59.999Z")),
+  isConvocatoriaActive(new Date("2027-01-07T22:59:59.999Z")),
   true,
-  "sigue activa el 21 de enero a las 23:59 en Madrid",
+  "sigue activa el 7 de enero a las 23:59 en Madrid",
 );
 assert.equal(
-  isConvocatoriaActive(new Date("2027-01-21T23:00:00.000Z")),
+  isConvocatoriaActive(new Date("2027-01-07T23:00:00.000Z")),
   false,
-  "se cierra exactamente el 22 de enero a las 00:00 en Madrid",
+  "se cierra exactamente el 8 de enero a las 00:00 en Madrid",
 );
