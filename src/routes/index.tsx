@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ConvocatoriaModal } from "@/components/ConvocatoriaModal";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export const Route = createFileRoute("/")({
@@ -29,6 +30,7 @@ export default function Home() {
   return (
     <div className="bg-white text-black">
       <Navbar />
+      <ConvocatoriaModal />
 
       {/* HERO */}
       <section id="main-content" tabIndex={-1} className="relative min-h-screen flex items-end overflow-hidden bg-black text-white pt-24">
