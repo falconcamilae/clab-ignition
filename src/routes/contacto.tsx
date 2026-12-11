@@ -4,6 +4,7 @@ import { Instagram, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useI18n } from "@/i18n/I18nProvider";
+import { useConfirmedLead } from "@/lib/use-confirmed-lead";
 
 export const Route = createFileRoute("/contacto")({
   component: Contacto,
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/contacto")({
 export default function Contacto() {
   const { t } = useI18n();
   const [state, handleSubmit] = useForm((import.meta.env.VITE_FORMSPREE_ID as string) || "mlgvddrz");
+  const submitWithLead = useConfirmedLead(state.succeeded, handleSubmit);
   const fields = t<Record<string, string>>("contacto.fields");
   const planOptions = t<string[]>("contacto.planOptions");
   const contactoOptions = t<string[]>("contacto.contactoOptions");
@@ -96,7 +98,7 @@ export default function Contacto() {
               <p className="text-lg text-white/70">{t<string>("contacto.successBody")}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="border border-white/15 p-6 md:p-10 bg-white/[0.02]">
+            <form onSubmit={submitWithLead} noValidate className="border border-white/15 p-6 md:p-10 bg-white/[0.02]">
               {/* Honeypot anti-spam: campo oculto que los bots suelen rellenar.
                   Formspree ignora envíos donde `_gotcha` viene con valor. */}
               <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>

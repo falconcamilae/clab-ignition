@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Meta Pixel</title></head><body>
+<script>
+// Isolated document: the SDK sees no form fields, main-page URL or referrer.
+(() => {
+  const hosts = new Set(['www.clabagency.com', 'clabagency.com', 'clab-elevate-digital.lovable.app']);
+  const paths = new Set(['/', '/servicios', '/planes', '/nosotros', '/contacto', '/cookies', '/privacidad']);
+  if (window.parent === window || !hosts.has(location.hostname)) return;
+  const permitted = () => {
+    try {
+      const choice = JSON.parse(parent.localStorage.getItem('clab-cookie-consent'));
+      return choice?.version === 2 && choice.marketing === true && !navigator.globalPrivacyControl;
+    } catch { return false; }
+  };
+  if (!permitted()) return;
+  const id = '1639482124645794';
+  const sent = new Set();
+  const n = window.fbq = function() {
+    n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+  };
+  window._fbq = n;
+  n.push = n;
+  n.loaded = true;
+  n.version = '2.0';
+  n.queue = [];
+  n.disablePushState = true;
+  // Do not download account-side rules that could enable automatic collection.
+  n.disableConfigLoading = true;
+  n.disableAutoConfig = true;
+  n('set', 'autoConfig', false, id);
+  n('consent', 'grant');
+  n('init', id, {}, {agent: 'lovable'});
+  window.addEventListener('message', (event) => {
+    if (event.source !== parent || event.origin !== location.origin) return;
+    const data = event.data;
+    if (data?.type !== 'clab:meta-event' || !paths.has(data.path) || !['PageView', 'Lead'].includes(data.name)) return;
+    if (typeof data.id !== 'string' || !/^[a-f0-9-]{36}$/.test(data.id) || sent.has(data.id)) return;
+    // Recheck the shared consent immediately before the SDK call, including GPC.
+    if (!permitted()) return;
+    sent.add(data.id);
+    history.replaceState(null, '', data.path);
+    n('trackSingle', id, data.name, {}, {eventID: data.id});
+  });
+  const script = document.createElement('script');
+  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  script.referrerPolicy = 'no-referrer';
+  script.onload = () => parent.postMessage({type: 'clab:meta-ready'}, location.origin);
+  document.head.appendChild(script);
+})();
+</script></body></html>

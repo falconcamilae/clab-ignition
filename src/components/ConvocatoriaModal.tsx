@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { Send, X } from "lucide-react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { LANGS } from "@/i18n/translations";
+import { useConfirmedLead } from "@/lib/use-confirmed-lead";
 import {
   CONVOCATORIA_PLAZAS_RESTANTES,
   CONVOCATORIA_PLAZAS_TOTALES,
@@ -56,6 +57,7 @@ export function ConvocatoriaModal() {
   const [state, handleSubmit] = useForm(
     (import.meta.env.VITE_FORMSPREE_ID as string) || "mlgvddrz",
   );
+  const submitWithLead = useConfirmedLead(state.succeeded, handleSubmit);
 
   useEffect(() => {
     if (!isConvocatoriaActive()) return;
@@ -229,7 +231,7 @@ export function ConvocatoriaModal() {
                 {copy.success}
               </p>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-8 grid gap-5 md:grid-cols-2">
+              <form onSubmit={submitWithLead} className="mt-8 grid gap-5 md:grid-cols-2">
                 <input type="hidden" name="_subject" value="Convocatoria CLAB – Solicitud" />
                 <div
                   aria-hidden="true"

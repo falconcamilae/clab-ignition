@@ -1,5 +1,9 @@
 # Tareas
 
+- [x] Instalar exclusivamente el píxel Meta con consentimiento de marketing, revocación y eventos manuales mínimos.
+- [x] Verificar con mocks las rutas, los dos formularios, los duplicados y los tres idiomas con 5 de 10 plazas.
+- [ ] Publicar y verificar la versión desplegada en www.clabagency.com.
+
 - [x] Añadir la configuración de fechas, plazas y textos ES/EN/IT de la convocatoria.
 - [x] Crear el aviso y el formulario con envío por Formspree en la página de inicio.
 - [x] Verificar fechas, apertura, cierre, validación, envío y presentación móvil.

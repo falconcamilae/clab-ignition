@@ -9,8 +9,8 @@ export function CookieBanner() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
-  const [analytics, setAnalytics] = useState(true);
-  const [marketing, setMarketing] = useState(true);
+  const [analytics, setAnalytics] = useState(false);
+  const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
     // Primera visita o versión de política caducada → abrir automáticamente.
@@ -18,10 +18,8 @@ export function CookieBanner() {
     // Reapertura manual desde Footer / página /cookies.
     return subscribeOpen(() => {
       const current = getConsent();
-      if (current) {
-        setAnalytics(current.analytics);
-        setMarketing(current.marketing);
-      }
+      setAnalytics(current?.analytics === true);
+      setMarketing(current?.marketing === true);
       setShowSettings(true);
       setOpen(true);
     });

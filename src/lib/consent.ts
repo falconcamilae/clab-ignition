@@ -26,7 +26,7 @@ const OPEN_EVENT = "clab:open-cookie-preferences";
 const CHANGE_EVENT = "clab:consent-change";
 
 /** Subir este número invalida los consentimientos anteriores y reabre el banner. */
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2;
 
 function safeParse(raw: string | null): ConsentState | null {
   if (!raw) return null;
@@ -34,6 +34,8 @@ function safeParse(raw: string | null): ConsentState | null {
     const parsed = JSON.parse(raw) as ConsentState;
     if (typeof parsed !== "object" || parsed === null) return null;
     if (typeof parsed.version !== "number") return null;
+    if (typeof parsed.marketing !== "boolean" || typeof parsed.analytics !== "boolean") return null;
+    if (typeof parsed.ts !== "number" || !Number.isFinite(parsed.ts)) return null;
     return parsed;
   } catch {
     return null;
@@ -57,8 +59,9 @@ export function getConsent(): ConsentState | null {
 /** True si el usuario ha aceptado esa categoría. `necessary` siempre true. */
 export function hasConsent(category: ConsentCategory): boolean {
   if (category === "necessary") return true;
+  if (typeof navigator !== "undefined" && (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return false;
   const c = getConsent();
-  return c ? Boolean(c[category]) : false;
+  return c?.[category] === true;
 }
 
 /** Persiste una decisión de consentimiento y notifica a los suscriptores. */
@@ -81,7 +84,7 @@ export function saveConsent(input: { analytics: boolean; marketing: boolean }): 
 }
 
 /**
- * Google Consent Mode v2 stub. No cargamos GA/Meta todavía, pero dejamos las
+ * Google Consent Mode v2 stub. Dejamos las
  * señales listas en `dataLayer` para que cualquier script futuro respete la
  * decisión del usuario desde el primer render. Denegado por defecto.
  */
@@ -148,5 +151,13 @@ export function subscribeChange(fn: (state: ConsentState) => void): () => void {
     if (detail) fn(detail);
   };
   window.addEventListener(CHANGE_EVENT, handler);
-  return () => window.removeEventListener(CHANGE_EVENT, handler);
+  const storageHandler = (event: StorageEvent) => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    fn(getConsent() ?? { necessary: true, analytics: false, marketing: false, ts: Date.now(), version: CONSENT_VERSION });
+  };
+  window.addEventListener("storage", storageHandler);
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, handler);
+    window.removeEventListener("storage", storageHandler);
+  };
 }

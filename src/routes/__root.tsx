@@ -11,6 +11,7 @@ import {
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider, useI18n } from "@/i18n/I18nProvider";
 import { CookieBanner } from "@/components/CookieBanner";
+import { MetaPixel } from "@/components/MetaPixel";
 import { initConsentDefaults } from "@/lib/consent";
 
 import appCss from "../styles.css?url";
@@ -137,6 +138,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <Outlet />
+        <MetaPixel />
         <CookieBanner />
         <Toaster position="bottom-right" theme="dark" />
       </I18nProvider>
