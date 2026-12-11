@@ -1,5 +1,5 @@
 // Cambia este número para actualizar las plazas disponibles en toda la convocatoria.
-export const CONVOCATORIA_PLAZAS_RESTANTES = 8;
+export const CONVOCATORIA_PLAZAS_RESTANTES = 5;
 export const CONVOCATORIA_PLAZAS_TOTALES = 10;
 
 // Inicio el 07/12/2026 a las 00:00; cierre el 07/01/2027 a las 23:59:59.999 en Madrid (CET, UTC+1).

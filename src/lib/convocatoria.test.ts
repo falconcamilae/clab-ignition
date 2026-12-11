@@ -5,7 +5,7 @@ import {
   isConvocatoriaActive,
 } from "./convocatoria";
 
-assert.equal(CONVOCATORIA_PLAZAS_RESTANTES, 8, "mantiene 8 plazas disponibles como valor inicial");
+assert.equal(CONVOCATORIA_PLAZAS_RESTANTES, 5, "mantiene 5 plazas disponibles como valor inicial");
 assert.equal(CONVOCATORIA_PLAZAS_TOTALES, 10, "mantiene 10 plazas en total");
 assert.equal(
   isConvocatoriaActive(new Date("2026-12-06T22:59:59.999Z")),

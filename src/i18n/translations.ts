@@ -58,7 +58,7 @@ export const translations = {
     },
     convocatoria: {
       title: "Convocatoria CLAB",
-      subtitle: "8 plazas para proyectos de deporte y salud.",
+      subtitle: "5 plazas para proyectos de deporte y salud.",
       text: "Club, gimnasio, centro o proyecto: lo que hacéis ya tiene una historia. Durante un mes os damos el plan para contarla bien: calendario de contenido, plantillas con vuestra identidad y una guía clara de qué publicar y cuándo.",
       price: "A SOLO 200 € + IVA",
       details: "Pago único · Promo limitada de un mes, sin renovación · Solicitudes del 7 de diciembre al 7 de enero · Comenzamos a trabajar en enero; últimos proyectos en febrero",
@@ -335,7 +335,7 @@ export const translations = {
     },
     convocatoria: {
       title: "CLAB Call-Up",
-      subtitle: "8 spots for sport and health projects.",
+      subtitle: "5 spots for sport and health projects.",
       text: "Club, gym, centre or project: what you do already has a story. For one month, we give you the plan to tell it well: a content calendar, templates in your brand colours and a clear guide on what to post and when.",
       price: "ONLY €200 + VAT",
       details: "One-time payment · Limited one-month promotion, with no renewal · Applications from 7 December to 7 January · Work starts in January; final projects in February",
@@ -611,7 +611,7 @@ export const translations = {
     },
     convocatoria: {
       title: "Convocazione CLAB",
-      subtitle: "8 posti per progetti di sport e salute.",
+      subtitle: "5 posti per progetti di sport e salute.",
       text: "Club, palestra, centro o progetto: quello che fate ha già una storia. Per un mese vi diamo il piano per raccontarla bene: calendario dei contenuti, template con la vostra identità e una guida chiara su cosa pubblicare e quando.",
       price: "A SOLI 200 € + IVA",
       details: "Pagamento unico · Promo limitata di un mese, senza rinnovo · Candidature dal 7 dicembre al 7 gennaio · Iniziamo a lavorare a gennaio; ultimi progetti a febbraio",
