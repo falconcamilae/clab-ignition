@@ -154,11 +154,16 @@ async def main():
    await modal.get_by_label('Tipo de proyecto',exact=False).select_option(label='Club deportivo')
    for checkbox in await modal.get_by_role('checkbox').all():
     await checkbox.check()
+   result['mode']='error'
+   await modal.get_by_role('button',name='Enviar solicitud',exact=True).click()
+   await expect(modal.get_by_role('alert')).to_contain_text('Ha ocurrido un error.')
+   assert not any(c[0]=='trackSingle' and c[2]=='Lead' for c in await page.locator('iframe[title="Meta Pixel"]').evaluate('(f)=>f.contentWindow.__mockCalls'))
+   result['mode']='success'
    await modal.get_by_role('button',name='Enviar solicitud',exact=True).evaluate('(b)=>{b.click();b.click()}')
    await expect(modal.get_by_role('status')).to_contain_text('Solicitud recibida.')
    await page.wait_for_function("document.querySelector('iframe[title=\"Meta Pixel\"]')?.contentWindow?.__mockCalls?.some(c=>c[2]==='Lead')")
    calls=await page.locator('iframe[title="Meta Pixel"]').evaluate('(f)=>f.contentWindow.__mockCalls')
-   assert len([c for c in calls if c[0]=='trackSingle' and c[2]=='Lead'])==1 and len(form_posts)==3
+   assert len([c for c in calls if c[0]=='trackSingle' and c[2]=='Lead'])==1 and len(form_posts)==4
    await modal.get_by_role('button',name='EN',exact=True).click()
    assert len([c for c in await page.locator('iframe[title="Meta Pixel"]').evaluate('(f)=>f.contentWindow.__mockCalls') if c[0]=='trackSingle' and c[2]=='Lead'])==1
    print('OK: convocatoria confirma un Lead, no por clic ni duplicados')
